@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foodies | Premium Restaurant Experience</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #e74c3c;
+            --secondary-color: #2c3e50;
+            --accent-color: #f39c12;
+            --light-color: #f8f9fa;
+            --dark-color: #2c3e50;
+            --text-color: #333;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+            transition: var(--transition);
+        }
+
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-color) !important;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            margin-right: 10px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            margin: 0 10px;
+            color: var(--dark-color) !important;
+            transition: var(--transition);
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color) !important;
+        }
+
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            border: none;
+            padding: 12px 30px;
+            font-weight: 600;
+            border-radius: 30px;
+            transition: var(--transition);
+        }
+
+        .btn-primary:hover {
+            background-color: #c0392b;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-outline-light {
+            border: 2px solid white;
+            padding: 10px 28px;
+            font-weight: 600;
+            border-radius: 30px;
+            transition: var(--transition);
+        }
+
+        .btn-outline-light:hover {
+            background-color: white;
+            color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary-color);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .intro-section {
+            padding: 100px 0;
+        }
+
+        .intro-img {
+            border-radius: 10px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        .intro-img:hover {
+            transform: translateY(-10px);
+        }
+
+        .footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer h5 {
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer h5:after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 2px;
+            background-color: var(--primary-color);
+            bottom: 0;
+            left: 0;
+        }
+
+        .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            margin-right: 10px;
+            color: white;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        /* Menu Page Styles */
+        .menu-section {
+            padding: 100px 0;
+        }
+
+        .menu-category {
+            margin-bottom: 50px;
+        }
+
+        .menu-item {
+            margin-bottom: 30px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .menu-item-img {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .menu-item-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .menu-item:hover .menu-item-img img {
+            transform: scale(1.1);
+        }
+
+        .menu-item-content {
+            padding: 20px;
+            background-color: white;
+        }
+
+        .menu-item-title {
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+        }
+
+        .menu-item-price {
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        /* Order Page Styles */
+        .order-section {
+            padding: 100px 0;
+        }
+
+        .order-item {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+        }
+
+        .order-item-img {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+        }
+
+        .quantity-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--light-color);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .quantity-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .quantity {
+            margin: 0 15px;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        /* Checkout Page Styles */
+        .checkout-section {
+            padding: 100px 0;
+        }
+
+        .checkout-form {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        /* About Page Styles */
+        .about-section {
+            padding: 100px 0;
+            background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)), url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .team-member {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .team-member-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 20px;
+            border: 5px solid var(--light-color);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .video-section {
+            padding: 80px 0;
+            background-color: var(--light-color);
+        }
+
+        /* Contact Page Styles */
+        .contact-section {
+            padding: 100px 0;
+            background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)), url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .contact-form {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .map-container {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Featured Products Section */
+        .featured-products {
+            padding: 100px 0;
+            background-color: var(--light-color);
+        }
+
+        .product-card {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+            margin-bottom: 30px;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-img {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .product-card:hover .product-img img {
+            transform: scale(1.1);
+        }
+
+        .product-content {
+            padding: 20px;
+            background-color: white;
+        }
+
+        .product-title {
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+        }
+
+        .product-price {
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        /* Page Content */
+        .page-content {
+            padding-top: 100px;
+            min-height: 80vh;
+        }
+
+        /* Premium About Section */
+        .premium-about {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .premium-about::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80') no-repeat center center;
+            background-size: cover;
+            opacity: 0.1;
+            z-index: -1;
+        }
+
+        .premium-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+            height: 100%;
+        }
+
+        .premium-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .premium-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-content p {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <div class="logo">F</div>
+                Foodies
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#menu">Menu</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home" class="page-content">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Welcome To Foodies Restaurant</h1>
+                    <p>Enjoy Our Delicious Meal</p>
+                    <div class="hero-buttons">
+                        <a href="#menu" class="btn btn-primary me-3">Explore More</a>
+                        <a href="https://www.youtube.com/watch?v=1WEJKNSHD4s" target="_blank" class="btn btn-outline-light">Watch Video</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Intro Section -->
+        <section class="intro-section">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 mb-5 mb-lg-0">
+                        <h2 class="section-title">Our Story</h2>
+                        <p>Founded in 2010, Foodies has been serving premium quality fast food with a gourmet twist. Our chefs combine traditional recipes with innovative techniques to create unforgettable dining experiences.</p>
+                        <p>We source our ingredients from local farmers and trusted suppliers to ensure freshness and quality in every bite. Our commitment to excellence has made us a favorite among food enthusiasts.</p>
+                        <a href="#about" class="btn btn-primary mt-3">Learn More</a>
+                    </div>
+                    <div class="col-lg-6">
+                        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="Restaurant Interior" class="img-fluid intro-img">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Products Section -->
+        <section class="featured-products">
+            <div class="container">
+                <h2 class="section-title">Our Specialties</h2>
+                <div class="row">
+                    <div class="col-lg-4 col-md-6">
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=999&q=80" alt="Gourmet Burger">
+                            </div>
+                            <div class="product-content">
+                                <h3 class="product-title">Gourmet Burger</h3>
+                                <p>Premium beef patty with special sauce and fresh vegetables</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="product-price">$12.99</span>
+                                    <button class="btn btn-primary order-btn" data-item="Gourmet Burger" data-price="12.99" data-img="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=999&q=80">Order Now</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Margherita Pizza">
+                            </div>
+                            <div class="product-content">
+                                <h3 class="product-title">Margherita Pizza</h3>
+                                <p>Classic pizza with fresh tomatoes, mozzarella and basil</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="product-price">$14.99</span>
+                                    <button class="btn btn-primary order-btn" data-item="Margherita Pizza" data-price="14.99" data-img="https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80">Order Now</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="Chicken-Tacos-with-Avocado-Salsa-1.jpg" alt="Chicken Tacos">
+                            </div>
+                            <div class="product-content">
+                                <h3 class="product-title">Chicken Tacos</h3>
+                                <p>Grilled chicken with fresh salsa and avocado in soft tortillas</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="product-price">$10.99</span>
+                                    <button class="btn btn-primary order-btn" data-item="Chicken Tacos" data-price="10.99" data-img="https://images.unsplash.com/photo-1555949963-aa79dcee981c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80">Order Now</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1169&q=80" alt="BBQ Ribs">
+                            </div>
+                            <div class="product-content">
+                                <h3 class="product-title">BBQ Ribs</h3>
+                                <p>Tender pork ribs glazed with our signature barbecue sauce</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="product-price">$22.99</span>
+                                    <button class="btn btn-primary order-btn" data-item="BBQ Ribs" data-price="22.99" data-img="https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1169&q=80">Order Now</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1025&q=80" alt="Chicken Fried Rice">
+                            </div>
+                            <div class="product-content">
+                                <h3 class="product-title">Chicken Fried Rice</h3>
+                                <p>Stir-fried rice with chicken, vegetables and soy sauce</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="product-price">$13.99</span>
+                                    <button class="btn btn-primary order-btn" data-item="Chicken Fried Rice" data-price="13.99" data-img="https://images.unsplash.com/photo-1603133872878-684f208fb84b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1025&q=80">Order Now</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://images.unsplash.com/photo-1624353365286-3f8d62daad51?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Chocolate Lava Cake">
+                            </div>
+                            <div class="product-content">
+                                <h3 class="product-title">Chocolate Lava Cake</h3>
+                                <p>Warm chocolate cake with a molten center, served with ice cream</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="product-price">$8.99</span>
+                                    <button class="btn btn-primary order-btn" data-item="Chocolate Lava Cake" data-price="8.99" data-img="https://images.unsplash.com/photo-1624353365286-3f8d62daad51?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80">Order Now</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Menu Page -->
+    <div id="menu" class="page-content" style="display: none;">
+        <section class="menu-section">
+            <div class="container">
+                <h2 class="section-title">Our Menu</h2>
+                
+                <!-- Italian Cuisine -->
+                <div class="menu-category">
+                    <h3 class="text-center mb-4">Italian Cuisine</h3>
+                    <div class="row">
+                        <div class="col-lg-4 col-md-6">
+                            <div class="menu-item">
+                                <div class="menu-item-img">
+                                    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Margherita Pizza">
+                                </div>
+                                <div class="menu-item-content">
+                                    <h4 class="menu-item-title">Margherita Pizza</h4>
+                                    <p>Classic pizza with fresh tomatoes, mozzarella and basil</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="menu-item-price">$14.99</span>
+                                        <button class="btn btn-primary order-btn" data-item="Margherita Pizza" data-price="14.99" data-img="https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80">Order Now</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="menu-item">
+                                <div class="menu-item-img">
+                                    <img src="OIP.webp" alt="Spaghetti Carbonara">
+                                </div>
+                                <div class="menu-item-content">
+                                    <h4 class="menu-item-title">Spaghetti Carbonara</h4>
+                                    <p>Creamy pasta with pancetta, eggs, and parmesan cheese</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="menu-item-price">$16.99</span>
+                                        <button class="btn btn-primary order-btn" data-item="Spaghetti Carbonara" data-price="16.99" data-img="https://images.unsplash.com/photo-1621996346565-e3dbc353d2e5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1180&q=80">Order Now</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="menu-item">
+                                <div class="menu-item-img">
+                                    <img src="Chicken-Tacos-with-Avocado-Salsa-1.jpg" alt="Chicken Parmesan">
+                                </div>
+                                <div class="menu-item-content">
+                                    <h4 class="menu-item-title">Chicken Parmesan</h4>
+                                    <p>Breaded chicken topped with tomato sauce and melted cheese</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="menu-item-price">$18.99</span>
+                                        <button class="btn btn-primary order-btn" data-item="Chicken Parmesan" data-price="18.99" data-img="https://images.unsplash.com/photo-1606755456206-b25206bde0ba?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80">Order Now</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- American Cuisine -->
+                <div class="menu-category">
+                    <h3 class="text-center mb-4">American Classics</h3>
+                    <div class="row">
+                        <div class="col-lg-4 col-md-6">
+                            <div class="menu-item">
+                                <div class="menu-item-img">
+                                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=999&q=80" alt="Classic Cheeseburger">
+                                </div>
+                                <div class="menu-item-content">
+                                    <h4 class="menu-item-title">Classic Cheeseburger</h4>
+                                    <p>Juicy beef patty with cheese, lettuce, tomato and special sauce</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="menu-item-price">$12.99</span>
+                                        <button class="btn btn-primary order-btn" data-item="Classic Cheeseburger" data-price="12.99" data-img="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=999&q=80">Order Now</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="menu-item">
+                                <div class="menu-item-img">
+                                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1169&q=80" alt="BBQ Ribs">
+                                </div>
+                                <div class="menu-item-content">
+                                    <h4 class="menu-item-title">BBQ Ribs</h4>
+                                    <p>Tender pork ribs glazed with our signature barbecue sauce</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="menu-item-price">$22.99</span>
+                                        <button class="btn btn-primary order-btn" data-item="BBQ Ribs" data-price="22.99" data-img="https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1169&q=80">Order Now</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="menu-item">
+                                <div class="menu-item-img">
+                                    <img src="OIP (1).webp" alt="Buffalo Wings">
+                                </div>
+                                <div class="menu-item-content">
+                                    <h4 class="menu-item-title">Buffalo Wings</h4>
+                                    <p>Crispy chicken wings tossed in spicy buffalo sauce</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="menu-item-price">$14.99</span>
+                                        <button class="btn btn-primary order-btn" data-item="Buffalo Wings" data-price="14.99" data-img="https://images.unsplash.com/photo-1567620832903-9e9c9b7b7b1e1f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80">Order Now</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Asian Cuisine -->
+                <div class="menu-category">
+                    <h3 class="text-center mb-4">Asian Delights</h3>
+                    <div class="row">
+                        <div class="col-lg-4 col-md-6">
+                            <div class="menu-item">
+                                <div class="menu-item-img">
+                                    <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1025&q=80" alt="Chicken Fried Rice">
+                                </div>
+                                <div class="menu-item-content">
+                                    <h4 class="menu-item-title">Chicken Fried Rice</h4>
+                                    <p>Stir-fried rice with chicken, vegetables and soy sauce</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="menu-item-price">$13.99</span>
+                                        <button class="btn btn-primary order-btn" data-item="Chicken Fried Rice" data-price="13.99" data-img="https://images.unsplash.com/photo-1603133872878-684f208fb84b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1025&q=80">Order Now</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="menu-item">
+                                <div class="menu-item-img">
+                                    <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Beef Chow Mein">
+                                </div>
+                                <div class="menu-item-content">
+                                    <h4 class="menu-item-title">Beef Chow Mein</h4>
+                                    <p>Stir-fried noodles with tender beef and mixed vegetables</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="menu-item-price">$15.99</span>
+                                        <button class="btn btn-primary order-btn" data-item="Beef Chow Mein" data-price="15.99" data-img="https://images.unsplash.com/photo-1563245372-f21724e3856d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80">Order Now</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="menu-item">
+                                <div class="menu-item-img">
+                                    <img src="Vegetable-Spring-Rolls-2-1.jpg" alt="Vegetable Spring Rolls">
+                                </div>
+                                <div class="menu-item-content">
+                                    <h4 class="menu-item-title">Vegetable Spring Rolls</h4>
+                                    <p>Crispy rolls filled with fresh vegetables, served with sweet chili sauce</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="menu-item-price">$8.99</span>
+                                        <button class="btn btn-primary order-btn" data-item="Vegetable Spring Rolls" data-price="8.99" data-img="https://images.unsplash.com/photo-1589606665147-8591dbbf56c7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1169&q=80">Order Now</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Mexican Cuisine -->
+                <div class="menu-category">
+                    <h3 class="text-center mb-4">Mexican Favorites</h3>
+                    <div class="row">
+                        <div class="col-lg-4 col-md-6">
+                            <div class="menu-item">
+                                <div class="menu-item-img">
+                                    <img src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Beef Tacos">
+                                </div>
+                                <div class="menu-item-content">
+                                    <h4 class="menu-item-title">Beef Tacos</h4>
+                                    <p>Seasoned ground beef in crispy taco shells with toppings</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="menu-item-price">$11.99</span>
+                                        <button class="btn btn-primary order-btn" data-item="Beef Tacos" data-price="11.99" data-img="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80">Order Now</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="menu-item">
+                                <div class="menu-item-img">
+                                    <img src="R.jpg" alt="Chicken Quesadilla">
+                                </div>
+                                <div class="menu-item-content">
+                                    <h4 class="menu-item-title">Chicken Quesadilla</h4>
+                                    <p>Grilled tortilla filled with chicken, cheese and vegetables</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="menu-item-price">$12.99</span>
+                                        <button class="btn btn-primary order-btn" data-item="Chicken Quesadilla" data-price="12.99" data-img="https://images.unsplash.com/photo-1565299585323-38174c13fae8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80">Order Now</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="menu-item">
+                                <div class="menu-item-img">
+                                    <img src="OIP (2).webp" alt="Beef Burrito">
+                                </div>
+                                <div class="menu-item-content">
+                                    <h4 class="menu-item-title">Beef Burrito</h4>
+                                    <p>Large flour tortilla stuffed with beef, rice, beans and salsa</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="menu-item-price">$13.99</span>
+                                        <button class="btn btn-primary order-btn" data-item="Beef Burrito" data-price="13.99" data-img="https://images.unsplash.com/photo-1519183073328-330cc6ead67e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80">Order Now</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Desserts -->
+                <div class="menu-category">
+                    <h3 class="text-center mb-4">Sweet Treats</h3>
+                    <div class="row">
+                        <div class="col-lg-4 col-md-6">
+                            <div class="menu-item">
+                                <div class="menu-item-img">
+                                    <img src="https://images.unsplash.com/photo-1624353365286-3f8d62daad51?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Chocolate Lava Cake">
+                                </div>
+                                <div class="menu-item-content">
+                                    <h4 class="menu-item-title">Chocolate Lava Cake</h4>
+                                    <p>Warm chocolate cake with a molten center, served with ice cream</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="menu-item-price">$8.99</span>
+                                        <button class="btn btn-primary order-btn" data-item="Chocolate Lava Cake" data-price="8.99" data-img="https://images.unsplash.com/photo-1624353365286-3f8d62daad51?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80">Order Now</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="menu-item">
+                                <div class="menu-item-img">
+                                    <img src="R (1).jpg" alt="New York Cheesecake">
+                                </div>
+                                <div class="menu-item-content">
+                                    <h4 class="menu-item-title">New York Cheesecake</h4>
+                                    <p>Classic creamy cheesecake with graham cracker crust</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="menu-item-price">$7.99</span>
+                                        <button class="btn btn-primary order-btn" data-item="New York Cheesecake" data-price="7.99" data-img="https://images.unsplash.com/photo-1567306301408-9b74779a11af?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80">Order Now</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="menu-item">
+                                <div class="menu-item-img">
+                                    <img src="R (2).jpg" alt="Ice Cream Sundae">
+                                </div>
+                                <div class="menu-item-content">
+                                    <h4 class="menu-item-title">Ice Cream Sundae</h4>
+                                    <p>Vanilla ice cream with chocolate sauce, nuts and a cherry</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="menu-item-price">$6.99</span>
+                                        <button class="btn btn-primary order-btn" data-item="Ice Cream Sundae" data-price="6.99" data-img="https://images.unsplash.com/photo-1563806225148-49c243d6c84e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80">Order Now</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Order Page -->
+    <div id="order-page" class="page-content" style="display: none;">
+        <section class="order-section">
+            <div class="container">
+                <h2 class="section-title">Your Order</h2>
+                <div class="row">
+                    <div class="col-lg-8">
+                        <div id="order-items-container">
+                            <!-- Order items will be added here dynamically -->
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="checkout-summary p-4 bg-light rounded">
+                            <h3 class="mb-4">Order Summary</h3>
+                            <div id="order-summary">
+                                <!-- Order summary will be added here dynamically -->
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Subtotal</span>
+                                <span id="subtotal">$0.00</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Tax</span>
+                                <span id="tax">$0.00</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-3">
+                                <span>Delivery</span>
+                                <span id="delivery">$3.99</span>
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between mb-4">
+                                <strong>Total</strong>
+                                <strong id="total">$3.99</strong>
+                            </div>
+                            <button id="proceed-to-checkout" class="btn btn-primary w-100">Proceed to Checkout</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Checkout Page -->
+    <div id="checkout" class="page-content" style="display: none;">
+        <section class="checkout-section">
+            <div class="container">
+                <h2 class="section-title">Checkout</h2>
+                <div class="row">
+                    <div class="col-lg-8">
+                        <div class="checkout-form">
+                            <h3 class="mb-4">Delivery Information</h3>
+                            <form id="checkoutForm">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="firstName" class="form-label">First Name</label>
+                                        <input type="text" class="form-control" id="firstName" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="lastName" class="form-label">Last Name</label>
+                                        <input type="text" class="form-control" id="lastName" required>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="email" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="phone" class="form-label">Phone Number</label>
+                                    <input type="tel" class="form-control" id="phone" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="address" class="form-label">Address</label>
+                                    <input type="text" class="form-control" id="address" required>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="city" class="form-label">City</label>
+                                        <input type="text" class="form-control" id="city" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="zipCode" class="form-label">ZIP Code</label>
+                                        <input type="text" class="form-control" id="zipCode" required>
+                                    </div>
+                                </div>
+                                
+                                <h3 class="mt-5 mb-4">Payment Information</h3>
+                                <div class="mb-3">
+                                    <label for="cardNumber" class="form-label">Card Number</label>
+                                    <input type="text" class="form-control" id="cardNumber" placeholder="1234 5678 9012 3456" required>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="expiryDate" class="form-label">Expiry Date</label>
+                                        <input type="text" class="form-control" id="expiryDate" placeholder="MM/YY" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="cvv" class="form-label">CVV</label>
+                                        <input type="text" class="form-control" id="cvv" placeholder="123" required>
+                                    </div>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary btn-lg w-100 mt-4">Place Order</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="checkout-summary p-4 bg-light rounded">
+                            <h3 class="mb-4">Order Summary</h3>
+                            <div id="final-order-summary">
+                                <!-- Final order summary will be added here dynamically -->
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Subtotal</span>
+                                <span id="final-subtotal">$0.00</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Tax</span>
+                                <span id="final-tax">$0.00</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-3">
+                                <span>Delivery</span>
+                                <span id="final-delivery">$3.99</span>
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between mb-4">
+                                <strong>Total</strong>
+                                <strong id="final-total">$3.99</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- About Page -->
+    <div id="about" class="page-content" style="display: none;">
+        <section class="premium-about">
+            <div class="container">
+                <h2 class="section-title">About Foodies</h2>
+                <div class="row mb-5">
+                    <div class="col-lg-6 mb-4">
+                        <div class="premium-card">
+                            <div class="premium-icon">
+                                <i class="fas fa-utensils"></i>
+                            </div>
+                            <h3>Our Culinary Philosophy</h3>
+                            <p>At Foodies, we believe that great food starts with exceptional ingredients. Our chefs source the freshest local produce and premium meats to create dishes that are both delicious and memorable.</p>
+                            <p>We combine traditional cooking techniques with innovative flavors to offer a unique dining experience that keeps our customers coming back for more.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 mb-4">
+                        <div class="premium-card">
+                            <div class="premium-icon">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <h3>Our Commitment</h3>
+                            <p>We're committed to sustainability and ethical sourcing. Our partnerships with local farmers and suppliers ensure that we're supporting our community while delivering the highest quality ingredients to your plate.</p>
+                            <p>Every dish is prepared with care and attention to detail, because we believe that our customers deserve nothing but the best.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3 class="text-center mb-5">Meet Our Culinary Team</h3>
+                <div class="row">
+                    <div class="col-lg-4 col-md-6">
+                        <div class="team-member">
+                            <img src="https://images.unsplash.com/photo-1583394293214-28ded15ee548?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1180&q=80" alt="Chef Marco" class="team-member-img">
+                            <h4>Marco Rossi</h4>
+                            <p>Executive Chef</p>
+                            <p>With 15 years of experience in Italian cuisine, Marco brings authentic flavors to our kitchen. Trained in Milan, he specializes in creating modern interpretations of classic dishes.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="team-member">
+                            <img src="OIP (4).webp" alt="Chef Sarah" class="team-member-img">
+                            <h4>Sarah Johnson</h4>
+                            <p>Pastry Chef</p>
+                            <p>Sarah's desserts are the perfect ending to any meal, crafted with precision and creativity. Her background in French patisserie brings an elegant touch to our dessert menu.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="team-member">
+                            <img src="OIP (3).webp" alt="Manager David" class="team-member-img">
+                            <h4>David Chen</h4>
+                            <p>Restaurant Manager</p>
+                            <p>David ensures every guest has an exceptional experience from the moment they walk in. With a background in hospitality management, he oversees our front-of-house operations with precision.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="team-member">
+                            <img src="d20b9c1767c74f3485fed5060efda89c.jpeg" alt="Sous Chef Maria" class="team-member-img">
+                            <h4>Maria Gonzalez</h4>
+                            <p>Sous Chef</p>
+                            <p>Maria brings her expertise in Latin American cuisine to our kitchen. Her creative flair and attention to detail elevate every dish she prepares.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="team-member">
+                            <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="Head Baker James" class="team-member-img">
+                            <h4>James Wilson</h4>
+                            <p>Head Baker</p>
+                            <p>James' artisanal breads and pastries are a cornerstone of our menu. His dedication to traditional baking methods results in exceptional flavor and texture.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="video-section">
+            <div class="container">
+                <h2 class="section-title">Behind the Scenes</h2>
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="ratio ratio-16x9">
+                            <iframe src="https://www.youtube.com/embed/Ipe9xJCfuTM" title="Cooking Video" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact" class="page-content" style="display: none;">
+        <section class="contact-section">
+            <div class="container">
+                <h2 class="section-title">Contact Us</h2>
+                <div class="row">
+                    <div class="col-lg-8 mb-5 mb-lg-0">
+                        <div class="contact-form">
+                            <h3 class="mb-4">Send Us a Message</h3>
+                            <form id="contactForm">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="contactName" class="form-label">Your Name</label>
+                                        <input type="text" class="form-control" id="contactName" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="contactEmail" class="form-label">Your Email</label>
+                                        <input type="email" class="form-control" id="contactEmail" required>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="contactSubject" class="form-label">Subject</label>
+                                    <input type="text" class="form-control" id="contactSubject" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="contactMessage" class="form-label">Message</label>
+                                    <textarea class="form-control" id="contactMessage" rows="5" required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Send Message</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="mb-5">
+                            <h3 class="mb-4">Get In Touch</h3>
+                            <p><i class="fas fa-map-marker-alt me-2"></i> Karachi, Stargate</p>
+                            <p><i class="fas fa-phone me-2"></i> +92 300 1234567</p>
+                            <p><i class="fas fa-envelope me-2"></i> info@foodies.com</p>
+                        </div>
+                        
+                        <div class="map-container">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3621.549354832921!2d67.02824627533706!3d24.812812877953507!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33db26ef6e2fb%3A0x6ab7f7e2c8c9e3f8!2sStargate%2C%20Karachi%2C%20Karachi%20City%2C%20Sindh%2C%20Pakistan!5e0!3m2!1sen!2s!4v1696354321234!5m2!1sen!2s" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4 mb-md-0">
+                    <h5>Foodies</h5>
+                    <p>Premium fast food restaurant offering gourmet burgers, pizzas, and more. Quality ingredients, exceptional taste.</p>
+                    <div class="social-icons mt-4">
+                        <a href="https://www.facebook.com/foodnetwork" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/foodnetwork" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/foodnetwork" target="_blank"><i class="fab fa-youtube"></i></a>
+                        <a href="https://www.tiktok.com/@foodnetwork" target="_blank"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4 mb-md-0">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#home" class="text-white text-decoration-none page-link">Home</a></li>
+                        <li><a href="#menu" class="text-white text-decoration-none page-link">Menu</a></li>
+                        <li><a href="#about" class="text-white text-decoration-none page-link">About</a></li>
+                        <li><a href="#contact" class="text-white text-decoration-none page-link">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+                    <h5>Contact Info</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-map-marker-alt me-2"></i> Karachi, Stargate</li>
+                        <li><i class="fas fa-phone me-2"></i> +92 300 1234567</li>
+                        <li><i class="fas fa-envelope me-2"></i> info@foodies.com</li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5>Opening Hours</h5>
+                    <ul class="list-unstyled">
+                        <li>Monday - Friday: 9am - 10pm</li>
+                        <li>Saturday: 10am - 11pm</li>
+                        <li>Sunday: 10am - 9pm</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Foodies. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Page Navigation
+        document.addEventListener('DOMContentLoaded', function() {
+            // Show home page by default
+            showPage('home');
+            
+            // Set up navigation
+            document.querySelectorAll('.nav-link, .page-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('href').substring(1);
+                    showPage(pageId);
+                    
+                    // Update active nav link
+                    document.querySelectorAll('.nav-link').forEach(navLink => {
+                        navLink.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                });
+            });
+            
+            // Order buttons
+            document.querySelectorAll('.order-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const item = this.getAttribute('data-item');
+                    const price = parseFloat(this.getAttribute('data-price'));
+                    const img = this.getAttribute('data-img');
+                    
+                    addToOrder(item, price, img);
+                    showPage('order-page');
+                });
+            });
+            
+            // Proceed to checkout button
+            document.getElementById('proceed-to-checkout').addEventListener('click', function() {
+                showPage('checkout');
+            });
+            
+            // Quantity controls
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('plus-btn')) {
+                    const quantityElement = e.target.parentElement.querySelector('.quantity');
+                    let quantity = parseInt(quantityElement.textContent);
+                    quantityElement.textContent = quantity + 1;
+                    updateOrderSummary();
+                }
+                
+                if (e.target.classList.contains('minus-btn')) {
+                    const quantityElement = e.target.parentElement.querySelector('.quantity');
+                    let quantity = parseInt(quantityElement.textContent);
+                    if (quantity > 1) {
+                        quantityElement.textContent = quantity - 1;
+                        updateOrderSummary();
+                    }
+                }
+                
+                if (e.target.classList.contains('remove-btn')) {
+                    e.target.closest('.order-item').remove();
+                    updateOrderSummary();
+                }
+            });
+            
+            // Form submissions
+            document.getElementById('checkoutForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Thank you for your order! Your food will be delivered soon.');
+                showPage('home');
+            });
+            
+            document.getElementById('contactForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Thank you for your message! We will get back to you soon.');
+                this.reset();
+            });
+            
+            // Navbar scroll effect
+            window.addEventListener('scroll', function() {
+                const navbar = document.querySelector('.navbar');
+                if (window.scrollY > 50) {
+                    navbar.style.padding = '10px 0';
+                    navbar.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.1)';
+                } else {
+                    navbar.style.padding = '15px 0';
+                    navbar.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+                }
+            });
+        });
+        
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page-content').forEach(page => {
+                page.style.display = 'none';
+            });
+            
+            // Show selected page
+            document.getElementById(pageId).style.display = 'block';
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+        
+        function addToOrder(item, price, img) {
+            const orderItemsContainer = document.getElementById('order-items-container');
+            
+            // Check if item already exists in order
+            const existingItem = Array.from(orderItemsContainer.children).find(el => 
+                el.querySelector('h3').textContent === item
+            );
+            
+            if (existingItem) {
+                // Increase quantity if item already exists
+                const quantityElement = existingItem.querySelector('.quantity');
+                let quantity = parseInt(quantityElement.textContent);
+                quantityElement.textContent = quantity + 1;
+            } else {
+                // Add new item to order
+                const orderItem = document.createElement('div');
+                orderItem.className = 'order-item';
+                orderItem.innerHTML = `
+                    <div class="row">
+                        <div class="col-md-4">
+                            <img src="${img}" alt="${item}" class="order-item-img">
+                        </div>
+                        <div class="col-md-8">
+                            <h3>${item}</h3>
+                            <p>Delicious ${item.toLowerCase()} prepared with premium ingredients</p>
+                            <div class="quantity-controls">
+                                <button class="quantity-btn minus-btn">-</button>
+                                <span class="quantity">1</span>
+                                <button class="quantity-btn plus-btn">+</button>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h4 class="text-primary">$${price.toFixed(2)}</h4>
+                                <button class="btn btn-danger remove-btn">Remove</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                orderItemsContainer.appendChild(orderItem);
+            }
+            
+            updateOrderSummary();
+        }
+        
+        function updateOrderSummary() {
+            const orderItems = document.querySelectorAll('#order-items-container .order-item');
+            const orderSummary = document.getElementById('order-summary');
+            const subtotalElement = document.getElementById('subtotal');
+            const taxElement = document.getElementById('tax');
+            const deliveryElement = document.getElementById('delivery');
+            const totalElement = document.getElementById('total');
+            
+            let subtotal = 0;
+            let orderHTML = '';
+            
+            orderItems.forEach(item => {
+                const name = item.querySelector('h3').textContent;
+                const price = parseFloat(item.querySelector('h4').textContent.replace('$', ''));
+                const quantity = parseInt(item.querySelector('.quantity').textContent);
+                const itemTotal = price * quantity;
+                
+                subtotal += itemTotal;
+                
+                orderHTML += `
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>${name} x${quantity}</span>
+                        <span>$${itemTotal.toFixed(2)}</span>
+                    </div>
+                `;
+            });
+            
+            const tax = subtotal * 0.1; // 10% tax
+            const delivery = 3.99;
+            const total = subtotal + tax + delivery;
+            
+            orderSummary.innerHTML = orderHTML;
+            subtotalElement.textContent = `$${subtotal.toFixed(2)}`;
+            taxElement.textContent = `$${tax.toFixed(2)}`;
+            deliveryElement.textContent = `$${delivery.toFixed(2)}`;
+            totalElement.textContent = `$${total.toFixed(2)}`;
+            
+            // Update final order summary for checkout page
+            document.getElementById('final-order-summary').innerHTML = orderHTML;
+            document.getElementById('final-subtotal').textContent = `$${subtotal.toFixed(2)}`;
+            document.getElementById('final-tax').textContent = `$${tax.toFixed(2)}`;
+            document.getElementById('final-delivery').textContent = `$${delivery.toFixed(2)}`;
+            document.getElementById('final-total').textContent = `$${total.toFixed(2)}`;
+        }
+    </script>
+</body>
+</html>
